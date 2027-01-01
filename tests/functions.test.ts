@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import healthHandler from './health.ts';
-import authVerifyHandler from './auth-verify.ts';
-import aiStatusHandler from './ai-status.ts';
-import aiGenerateHandler from './ai-generate.ts';
-import { detectChildPiiRisk } from './_lib/backendCore.ts';
+import healthHandler from '../netlify/functions/health.ts';
+import authVerifyHandler from '../netlify/functions/auth-verify.ts';
+import aiStatusHandler from '../netlify/functions/ai-status.ts';
+import aiGenerateHandler from '../netlify/functions/ai-generate.ts';
+import { detectChildPiiRisk } from '../netlify/functions/_lib/backendCore.ts';
 
 test('Netlify Function /api/health returns service and Firebase readiness', async () => {
   const res = await healthHandler(new Request('https://example.netlify.app/api/health', { method: 'GET' }));

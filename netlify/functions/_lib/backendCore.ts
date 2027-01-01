@@ -1,5 +1,4 @@
 import crypto from 'crypto';
-import { GoogleGenAI } from '@google/genai';
 import firebaseConfigJson from '../../../firebase-applet-config.json' with { type: 'json' };
 
 interface FirebaseAppletConfig {
@@ -285,9 +284,10 @@ export function detectChildPiiRisk(text: string): string | null {
   return null;
 }
 
-function getGeminiClient(): GoogleGenAI | null {
+async function getGeminiClient() {
   const cfg = getBackendConfig();
   if (!cfg.aiConfigured) return null;
+  const { GoogleGenAI } = await import('@google/genai');
   return new GoogleGenAI({
     apiKey: cfg.apiKey,
     httpOptions: { headers: { 'User-Agent': 'so-lien-doi-4.0' } },
@@ -450,7 +450,7 @@ export async function handleAiGenerate(params: {
       };
     }
 
-    const ai = getGeminiClient();
+    const ai = await getGeminiClient();
     if (!ai) {
       return {
         status: 503,
