@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --brand-red: #D71920;
+    --brand-navy: #123B80;
+    --brand-blue: #2563EB;
+    --brand-gold: #FFD54F;
+    --brand-green: #16A34A;
+    --brand-orange: #F97316;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Tactile raised 3D buttons ("nút nổi") */
+  .btn-raised-navy {
+    background: linear-gradient(180deg, #1d4fb8 0%, #123b80 100%);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 3px 0 #0b2452,
+      0 8px 18px -6px rgba(18, 59, 128, 0.45);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+  }
+  .btn-raised-navy:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 4px 0 #0b2452,
+      0 12px 22px -6px rgba(18, 59, 128, 0.52);
+  }
+  .btn-raised-navy:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.2),
+      0 1px 0 #0b2452,
+      0 3px 8px -3px rgba(18, 59, 128, 0.35);
+  }
+
+  .btn-raised-red {
+    background: linear-gradient(180deg, #ef2b33 0%, #d71920 100%);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 3px 0 #991016,
+      0 8px 18px -6px rgba(215, 25, 32, 0.45);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+  }
+  .btn-raised-red:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 4px 0 #991016,
+      0 12px 22px -6px rgba(215, 25, 32, 0.52);
+  }
+  .btn-raised-red:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.2),
+      0 1px 0 #991016,
+      0 3px 8px -3px rgba(215, 25, 32, 0.35);
+  }
+
+  .btn-raised-gold {
+    background: linear-gradient(180deg, #ffe066 0%, #f5b700 100%);
+    color: #123b80;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 3px 0 #b88200,
+      0 8px 16px -6px rgba(245, 183, 0, 0.48);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 140ms ease;
+  }
+  .btn-raised-gold:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      0 4px 0 #b88200,
+      0 12px 20px -6px rgba(245, 183, 0, 0.55);
+  }
+  .btn-raised-gold:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.14),
+      0 1px 0 #b88200;
+  }
+
+  .btn-raised-white {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: #123b80;
+    border: 1px solid #cbd5e1;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 2px 0 #cbd5e1,
+      0 6px 14px -6px rgba(15, 23, 42, 0.16);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background 140ms ease;
+  }
+  .btn-raised-white:hover {
+    transform: translateY(-1px);
+    background: #ffffff;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 3px 0 #94a3b8,
+      0 10px 18px -6px rgba(15, 23, 42, 0.2);
+  }
+  .btn-raised-white:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #cbd5e1;
+  }
+
+  .dark .btn-raised-white {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    color: #e2e8f0;
+    border-color: #334155;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 2px 0 #020617,
+      0 6px 14px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Automatic tactile elevation for primary brand buttons across all 29 modules */
+  main button[class*="bg-[#123B80]"],
+  main button[class*="bg-[#2563EB]"] {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 3px 0 rgba(10, 32, 76, 0.85),
+      0 7px 15px -6px rgba(18, 59, 128, 0.45);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background-color 140ms ease;
+  }
+  main button[class*="bg-[#123B80]"]:hover,
+  main button[class*="bg-[#2563EB]"]:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 4px 0 rgba(10, 32, 76, 0.9),
+      0 10px 20px -6px rgba(37, 99, 235, 0.5);
+  }
+  main button[class*="bg-[#123B80]"]:active,
+  main button[class*="bg-[#2563EB]"]:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(10, 32, 76, 0.85);
+  }
+
+  main button[class*="bg-[#D71920]"] {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 3px 0 rgba(145, 14, 20, 0.9),
+      0 7px 15px -6px rgba(215, 25, 32, 0.45);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background-color 140ms ease;
+  }
+  main button[class*="bg-[#D71920]"]:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 4px 0 rgba(145, 14, 20, 0.92),
+      0 10px 20px -6px rgba(215, 25, 32, 0.52);
+  }
+  main button[class*="bg-[#D71920]"]:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(145, 14, 20, 0.9);
+  }
+
+  main button[class*="bg-[#16A34A]"] {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 3px 0 rgba(15, 108, 49, 0.9),
+      0 7px 15px -6px rgba(22, 163, 74, 0.42);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, background-color 140ms ease;
+  }
+  main button[class*="bg-[#16A34A]"]:hover {
+    transform: translateY(-1px);
+  }
+  main button[class*="bg-[#16A34A]"]:active {
+    transform: translateY(2px);
+  }
+
+  /* Vibrant raised secondary buttons inside module toolbars */
+  main button[class*="border-slate-300"],
+  main button[class*="border-slate-200"] {
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, border-color 140ms ease;
+  }
+  main button[class*="border-slate-300"]:hover,
+  main button[class*="border-slate-200"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(18, 59, 128, 0.18);
+  }
+
+  /* Elevated Young Pioneers card & section heading styling */
+  .section-title-accent {
+    background: linear-gradient(90deg, #123B80 0%, #2563EB 65%, #D71920 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .section-title-accent {
+    background: linear-gradient(90deg, #93C5FD 0%, #FFD54F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Five-petal Young Pioneers color bar (Red - Gold - Green - Blue - Orange) */
+  .pioneer-ribbon-bar {
+    background: linear-gradient(90deg, #D71920 0%, #F97316 25%, #FFD54F 50%, #16A34A 75%, #2563EB 100%);
+  }
+}
+
+/* Custom scrollbar for clean dashboard feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Print styles for reports, certificates, and TPT workbooks */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-only-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

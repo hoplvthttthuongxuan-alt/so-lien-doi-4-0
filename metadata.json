@@ -1,0 +1,6 @@
+{
+  "name": "Sổ Liên Đội 4.0 – Liên đội Trường Tiểu học Thường Xuân",
+  "description": "Hệ thống chuyển đổi số quản lý công tác Đội TNTP Hồ Chí Minh và phong trào thiếu nhi tại Liên đội Trường Tiểu học Thường Xuân, xã Thường Xuân, tỉnh Thanh Hóa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

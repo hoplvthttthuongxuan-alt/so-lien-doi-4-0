@@ -1,0 +1,459 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Thông tin chung và nhận diện Liên đội nhà trường",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "teamName": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "educationLevel": { "type": "string", "maxLength": 60 },
+        "slogan": { "type": "string", "maxLength": 200 },
+        "tptName": { "type": "string", "maxLength": 120 },
+        "tptPosition": { "type": "string", "maxLength": 120 },
+        "tptQualification": { "type": "string", "maxLength": 150 },
+        "tptPhone": { "type": "string", "maxLength": 30 },
+        "tptEmail": { "type": "string", "maxLength": 120 },
+        "tptDuty": { "type": "string", "maxLength": 600 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "vicePrincipals": { "type": "string", "maxLength": 200 },
+        "totalStaff": { "type": "number" },
+        "totalCampuses": { "type": "number" },
+        "branchSupervisorsNote": { "type": "string", "maxLength": 200 },
+        "pioneerSupervisorsNote": { "type": "string", "maxLength": 200 },
+        "overviewText": { "type": "string", "maxLength": 4000 },
+        "officialSummary": { "type": "object" },
+        "currentSchoolYear": { "type": "string", "maxLength": 30 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "primaryRed": { "type": "string", "maxLength": 20 },
+        "primaryNavy": { "type": "string", "maxLength": 20 },
+        "primaryBlue": { "type": "string", "maxLength": 20 },
+        "setupCompleted": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "teamName", "currentSchoolYear", "updatedBy", "updatedAt"]
+    },
+    "SchoolYear": {
+      "title": "SchoolYear",
+      "description": "Danh mục năm học và trạng thái lưu trữ",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 30 },
+        "theme": { "type": "string", "maxLength": 300 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "upcoming", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Campus": {
+      "title": "Campus",
+      "description": "Điểm trường trực thuộc",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 300 },
+        "inCharge": { "type": "string", "maxLength": 120 },
+        "isMain": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Hồ sơ tài khoản phân quyền (không chứa PII nhạy cảm)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "bgh", "tpt", "gvcn", "bch", "sao_do"] },
+        "assignedClassIds": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Thông tin liên hệ cá nhân được cô lập PII",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "UserInvite": {
+      "title": "UserInvite",
+      "description": "Danh sách email giáo viên/cán bộ được Quản trị viên cấp quyền đăng nhập Google trước khi đăng nhập lần đầu",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "bgh", "tpt", "gvcn", "bch", "sao_do"] },
+        "assignedClassIds": { "type": "array" },
+        "active": { "type": "boolean" },
+        "claimedUid": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "assignedClassIds", "active", "claimedUid", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Lớp học khối 1 đến khối 5",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 30 },
+        "name": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "integer" },
+        "homeroomTeacher": { "type": "string", "maxLength": 120 },
+        "campusId": { "type": "string", "maxLength": 128 },
+        "campusName": { "type": "string", "maxLength": 150 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "isTeamBranch": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "grade", "homeroomTeacher", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Hồ sơ điện tử học sinh, đội viên, nhi đồng",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Nam", "Nữ"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "integer" },
+        "ethnicity": { "type": "string", "maxLength": 60 },
+        "memberStatus": { "type": "string", "enum": ["doi_vien", "nhi_dong", "chua_xac_dinh"] },
+        "admissionStatus": { "type": "string", "enum": ["none", "planned", "eligible", "admitted"] },
+        "admissionDate": { "type": "string", "maxLength": 20 },
+        "teamRole": { "type": "string", "maxLength": 100 },
+        "starGroupName": { "type": "string", "maxLength": 100 },
+        "trainingResult": { "type": "string", "maxLength": 100 },
+        "achievements": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "archived": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentCode", "fullName", "gender", "classId", "grade", "memberStatus", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TeamStructure": {
+      "title": "TeamStructure",
+      "description": "Chi đội, Sao nhi đồng, Ban Chỉ huy Liên đội, Đại hội Liên đội và Phụ trách Đội",
+      "type": "object",
+      "properties": {
+        "recordType": { "type": "string", "enum": ["chi_doi", "sao_nhi_dong", "bch_lien_doi", "dai_hoi", "phu_trach"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "leaderName": { "type": "string", "maxLength": 120 },
+        "deputyName": { "type": "string", "maxLength": 120 },
+        "supervisorName": { "type": "string", "maxLength": 120 },
+        "schedule": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "maxLength": 50 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordType", "title", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CompetitionCriterion": {
+      "title": "CompetitionCriterion",
+      "description": "Tiêu chí chấm điểm thi đua",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 80 },
+        "maxScore": { "type": "number" },
+        "type": { "type": "string", "enum": ["standard", "bonus", "deduction"] },
+        "active": { "type": "boolean" },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "maxScore", "type", "active", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CompetitionScore": {
+      "title": "CompetitionScore",
+      "description": "Phiếu chấm điểm thi đua tuần/ngày (không ghi tên học sinh vi phạm)",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "integer" },
+        "weekNumber": { "type": "integer" },
+        "month": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 20 },
+        "baseScore": { "type": "number" },
+        "bonusScore": { "type": "number" },
+        "deductionScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "note": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "submitted", "approved"] },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "recorderName": { "type": "string", "maxLength": 120 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "className", "grade", "weekNumber", "totalScore", "status", "recordedBy", "schoolYearId", "createdAt", "updatedAt"]
+    },
+    "DutySchedule": {
+      "title": "DutySchedule",
+      "description": "Lịch phân công trực Sao đỏ",
+      "type": "object",
+      "properties": {
+        "weekNumber": { "type": "integer" },
+        "shift": { "type": "string", "maxLength": 60 },
+        "area": { "type": "string", "maxLength": 120 },
+        "dutyTeam": { "type": "string", "maxLength": 200 },
+        "targetClasses": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["scheduled", "completed"] },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekNumber", "shift", "area", "dutyTeam", "status", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WorkPlan": {
+      "title": "WorkPlan",
+      "description": "Sổ công tác TPT, kế hoạch năm/học kỳ/tháng/tuần, chương trình công tác Đội",
+      "type": "object",
+      "properties": {
+        "planType": { "type": "string", "enum": ["tpt_year", "tpt_semester", "tpt_month", "tpt_week", "tpt_log", "program_target"] },
+        "title": { "type": "string", "maxLength": 250 },
+        "periodLabel": { "type": "string", "maxLength": 80 },
+        "assignee": { "type": "string", "maxLength": 120 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "progress": { "type": "integer" },
+        "status": { "type": "string", "enum": ["planned", "in_progress", "completed"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "evidenceNote": { "type": "string", "maxLength": 500 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planType", "title", "status", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Hoạt động Đội, phong trào thiếu nhi, sự kiện, lịch hoạt động và sinh hoạt dưới cờ",
+      "type": "object",
+      "properties": {
+        "activityType": { "type": "string", "enum": ["movement", "event", "flag_salute", "calendar", "training"] },
+        "title": { "type": "string", "maxLength": 250 },
+        "date": { "type": "string", "maxLength": 20 },
+        "month": { "type": "integer" },
+        "location": { "type": "string", "maxLength": 150 },
+        "participants": { "type": "string", "maxLength": 200 },
+        "organizer": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["upcoming", "ongoing", "completed"] },
+        "summary": { "type": "string", "maxLength": 3000 },
+        "script": { "type": "string", "maxLength": 5000 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activityType", "title", "date", "status", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Gương người tốt việc tốt và hồ sơ khen thưởng",
+      "type": "object",
+      "properties": {
+        "recordType": { "type": "string", "enum": ["good_deed", "award_individual", "award_collective"] },
+        "recipientName": { "type": "string", "maxLength": 150 },
+        "className": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 250 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "date": { "type": "string", "maxLength": 20 },
+        "decisionNumber": { "type": "string", "maxLength": 60 },
+        "awardLevel": { "type": "string", "maxLength": 100 },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "approvedForDisplay": { "type": "boolean" },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordType", "recipientName", "title", "date", "approvedForDisplay", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DocumentItem": {
+      "title": "DocumentItem",
+      "description": "Kho hồ sơ, sổ nghị quyết biên bản, văn bản và thư viện ảnh minh chứng",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "enum": ["archive", "minutes", "official_doc", "photo_evidence"] },
+        "code": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 250 },
+        "category": { "type": "string", "maxLength": 100 },
+        "issuedBy": { "type": "string", "maxLength": 150 },
+        "date": { "type": "string", "maxLength": 20 },
+        "fileFormat": { "type": "string", "maxLength": 30 },
+        "albumName": { "type": "string", "maxLength": 150 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "trashed": { "type": "boolean" },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "title", "date", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ReportRecord": {
+      "title": "ReportRecord",
+      "description": "Báo cáo tổng hợp đã lưu từ dữ liệu thực",
+      "type": "object",
+      "properties": {
+        "reportType": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 250 },
+        "period": { "type": "string", "maxLength": 80 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "status": { "type": "string", "enum": ["draft", "approved"] },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportType", "title", "content", "status", "schoolYearId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Thông báo và nhắc việc của Liên đội",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "schoolYearId": { "type": "string", "maxLength": 60 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "priority", "schoolYearId", "createdBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Nhật ký thao tác quan trọng của hệ thống",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 80 },
+        "module": { "type": "string", "maxLength": 80 },
+        "detail": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "module", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Cấu hình và nhận diện nhà trường"
+    },
+    "/schoolYears/{yearId}": {
+      "schema": { "$ref": "#/entities/SchoolYear" },
+      "description": "Danh sách năm học"
+    },
+    "/campuses/{campusId}": {
+      "schema": { "$ref": "#/entities/Campus" },
+      "description": "Điểm trường trực thuộc"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Tài khoản và vai trò người dùng"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Thông tin PII riêng tư của tài khoản"
+    },
+    "/userInvites/{inviteEmail}": {
+      "schema": { "$ref": "#/entities/UserInvite" },
+      "description": "Danh sách email giáo viên được Quản trị viên cấp quyền trước khi đăng nhập Google"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Danh sách lớp học khối 1-5"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Hồ sơ điện tử học sinh (được bảo vệ chặt theo phân quyền)"
+    },
+    "/teamStructure/{itemId}": {
+      "schema": { "$ref": "#/entities/TeamStructure" },
+      "description": "Chi đội, Sao nhi đồng, Ban Chỉ huy, Đại hội, Phụ trách Đội"
+    },
+    "/competitionCriteria/{criterionId}": {
+      "schema": { "$ref": "#/entities/CompetitionCriterion" },
+      "description": "Tiêu chí chấm điểm thi đua"
+    },
+    "/competitionScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/CompetitionScore" },
+      "description": "Điểm thi đua theo tuần/ngày"
+    },
+    "/dutySchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/DutySchedule" },
+      "description": "Lịch phân công trực Sao đỏ"
+    },
+    "/workPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkPlan" },
+      "description": "Sổ công tác TPT và chương trình công tác Đội"
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Phong trào, sự kiện, lịch hoạt động, sinh hoạt dưới cờ"
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Gương người tốt việc tốt và khen thưởng"
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentItem" },
+      "description": "Kho hồ sơ, biên bản, văn bản và thư viện ảnh"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportRecord" },
+      "description": "Báo cáo tổng hợp đã lưu"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Thông báo Liên đội"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Nhật ký hoạt động hệ thống"
+    }
+  }
+}
